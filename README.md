@@ -90,8 +90,7 @@ Parameter `eps = 0.5` ditentukan melalui *k-Distance Graph* (`min_samples = 5`).
 ## 7. Integrasi dalam Ekosistem Proyek
 Hasil segmentasi pelanggan pada repositori ini menjadi fondasi analitik dalam ekosistem aplikasi **Trust Auto Care and Service**:
 * **Data & Preprocessing:** Mengacu pada *pipeline* RFM tim Data Science (`dataset_rfm_pelanggan.csv`).
-* **Serving & Backend:** Siap diintegrasikan ke layanan *backend* / REST API (FastAPI/Flask) untuk menyajikan informasi segmen pelanggan secara *real-time*.
-* **Generative AI Chatbot:** Profil segmen pelanggan dapat dimanfaatkan oleh modul *chatbot* berbasis LLM untuk menyesuaikan gaya komunikasi dan rekomendasi promo servis.
+* **Serving & Backend:** Siap diintegrasikan ke layanan *backend* / REST API FastAPI untuk menyajikan informasi segmen pelanggan secara *real-time*.
 
 ---
 
