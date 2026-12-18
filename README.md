@@ -13,17 +13,53 @@ Model *clustering* ini dibangun untuk mengelompokkan **418 pelanggan valid** ke 
 
 ---
 
-## 2. Sumber Data, Dataset, dan Library yang Digunakan
 
-### A. Sumber Data & Dataset
-Seluruh data bersumber dari database operasional internal **Bengkel Trust Auto Care and Service** yang telah diolah melalui tahap *Exploratory Data Analysis* (EDA) dan *feature engineering* oleh tim Data Science:
-* **Dataset Utama Pemodelan (`dataset_rfm_pelanggan.csv`):** Berisi **418 baris pelanggan unik** (`0 missing values`) dengan atribut `NoPelanggan`, `NamaPelanggan`, `Recency` (hari sejak transaksi terakhir hingga *reference date*), `Frequency` (jumlah transaksi servis unik), dan `Monetary` (total nilai transaksi dalam Rupiah).
-* **Data Transaksi Mentah Pendukung (`.xlsx`):** `TBLService.xlsx` (header transaksi servis), `TBLPelanggan.xlsx` (master data pelanggan), `TBLServiceJasaDt.xlsx` (detail jasa servis), `TBLServiceItemDtFifo.xlsx` (detail pemakaian suku cadang), dan `TBLItem.xlsx` (master suku cadang).
+## 2. Sumber Data, Dataset, Library, dan Referensi
 
-### B. Library & Tools
-* **Pengolahan Data:** `pandas`, `numpy`, `openpyxl`
-* **Pemodelan & Evaluasi Machine Learning:** `scikit-learn` (`StandardScaler`, `KMeans`, `DBSCAN`, `NearestNeighbors`, `PCA`, `silhouette_score`, `davies_bouldin_score`, `calinski_harabasz_score`)
-* **Visualisasi:** `matplotlib`, `seaborn`
+### A. Sumber Data dan Dataset
+
+Proyek ini menggunakan data transaksi operasional internal Trust Auto Care and Service sebagai dasar analisis segmentasi pelanggan.
+
+Dataset yang digunakan meliputi:
+
+| Nama File | Sumber | Keterangan |
+|---|---|---|
+| `dataset_rfm_pelanggan.csv` | Database internal Trust Auto Care and Service | Dataset hasil pengolahan transaksi pelanggan dengan fitur Recency, Frequency, dan Monetary |
+| `TBLService.xlsx` | Database internal bengkel | Data utama transaksi servis |
+| `TBLPelanggan.xlsx` | Database internal bengkel | Data master pelanggan |
+| `TBLServiceJasaDt.xlsx` | Database internal bengkel | Detail jasa servis pelanggan |
+| `TBLServiceItemDtFifo.xlsx` | Database internal bengkel | Detail penggunaan suku cadang |
+| `TBLItem.xlsx` | Database internal bengkel | Data master barang dan suku cadang |
+
+Data diolah melalui tahapan data cleaning, feature engineering, dan preprocessing sebelum digunakan dalam proses clustering.
+
+### B. Library dan Tools
+
+| Library | Fungsi | Sumber |
+|---|---|---|
+| Python | Bahasa pemrograman utama | https://www.python.org/ |
+| Pandas | Pengolahan dan manipulasi data | https://pandas.pydata.org/ |
+| NumPy | Operasi numerik dan transformasi data | https://numpy.org/ |
+| OpenPyXL | Membaca dan mengolah file Excel | https://openpyxl.readthedocs.io/ |
+| Scikit-learn | Implementasi algoritma clustering, preprocessing, dan evaluasi model | https://scikit-learn.org/stable/ |
+| Matplotlib | Visualisasi hasil analisis | https://matplotlib.org/ |
+| Seaborn | Visualisasi statistik dan eksplorasi data | https://seaborn.pydata.org/ |
+
+### C. Referensi Metodologi
+
+| Metode | Sumber |
+|---|---|
+| RFM Analysis | https://en.wikipedia.org/wiki/RFM_(market_research) |
+| K-Means Clustering | https://scikit-learn.org/stable/modules/clustering.html#k-means |
+| DBSCAN Clustering | https://scikit-learn.org/stable/modules/clustering.html#dbscan |
+| StandardScaler | https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html |
+| Silhouette Score | https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html |
+
+### D. Privasi dan Penggunaan Data
+
+Dataset dalam proyek ini berasal dari data operasional internal bengkel dan digunakan untuk keperluan analisis serta pengembangan sistem segmentasi pelanggan.
+
+Data pribadi pelanggan hanya digunakan sesuai izin dan ketentuan pengelolaan data yang berlaku. Dataset yang dibagikan secara publik harus melalui proses anonimisasi atau penghapusan atribut identitas pribadi yang tidak diperlukan.
 
 ---
 
